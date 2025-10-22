@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friend Location Tracker</title>
+
+    <!-- LeafletJS CSS for map rendering -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <!-- Tailwind CSS (for rapid UI development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-sans antialiased">
+    <!-- Map container -->
+    <div id="map" class="h-screen w-screen absolute top-0 left-0 z-10"></div>
+
+    <!-- UI Panel for Invitation Link -->
+    <div
+      id="info-panel"
+      class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-white p-4 rounded-lg shadow-lg w-11/12 max-w-md"
+    >
+      <h1 class="text-xl font-bold text-gray-800 mb-2">
+        Private Location Channel
+      </h1>
+      <p class="text-gray-600 mb-3">Share this link to invite friends:</p>
+      <div class="flex items-center space-x-2">
+        <input
+          id="inviteLink"
+          type="text"
+          readonly
+          class="w-full bg-gray-200 text-gray-700 p-2 rounded-md text-sm border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+        />
+        <button
+          id="copyButton"
+          class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md transition duration-300"
+        >
+          Copy
+        </button>
+      </div>
+      <p id="copyFeedback" class="text-green-500 text-xs mt-2 h-4"></p>
+    </div>
+
+    <!-- Modal for initial permission request -->
+    <div
+      id="permission-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-30"
+    >
+      <div class="bg-white p-6 rounded-lg shadow-xl text-center max-w-sm mx-4">
+        <h2 class="text-2xl font-bold mb-4">Welcome!</h2>
+        <p class="text-gray-700 mb-6">
+          To share your location in real-time, this app needs permission to
+          access your device's location. A private channel will be created for
+          you to share.
+        </p>
+        <button
+          id="grant-permission-btn"
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300"
+        >
+          Grant Permission
+        </button>
+      </div>
+    </div>
+
+    <!-- LeafletJS JavaScript -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- Your Application Logic -->
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
